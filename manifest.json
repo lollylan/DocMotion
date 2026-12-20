@@ -6,8 +6,8 @@
   "scope": "/DocMotion/",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#0f1117",
-  "theme_color": "#0f1117",
+  "background_color": "#f4f2ec",
+  "theme_color": "#f4f2ec",
   "lang": "de",
   "categories": ["health", "fitness"],
   "icons": [
