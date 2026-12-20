@@ -40,14 +40,14 @@ export default function Navigation() {
   return (
     <nav
       aria-label="Hauptnavigation"
-      className="fixed z-40 bottom-0 inset-x-0 bg-[#0f1117]/95 backdrop-blur-md border-t border-white/5
+      className="fixed z-40 bottom-0 inset-x-0 bg-canvas border-t border-ink/5
         md:inset-y-0 md:right-auto md:w-56 lg:w-60 md:flex md:flex-col md:px-3 md:pt-8
-        md:bg-[#0c0e13] md:backdrop-blur-none md:border-t-0 md:border-r"
+        md:bg-rail md:border-t-0 md:border-r"
     >
       {/* Marke – nur in der Seitenleiste */}
       <div className="hidden md:block px-3 pb-8">
-        <p className="font-display text-2xl text-white leading-tight">DocMotion</p>
-        <p className="text-white/50 text-xs mt-1">Mikro-Fitness für den Praxisalltag</p>
+        <p className="font-display text-2xl text-ink leading-tight">DocMotion</p>
+        <p className="text-ink/60 text-xs mt-1">Mikro-Fitness für den Praxisalltag</p>
       </div>
 
       <div className="flex md:flex-col md:gap-1">
@@ -60,14 +60,14 @@ export default function Navigation() {
               aria-current={active ? 'page' : undefined}
               className={`relative flex-1 md:flex-none flex flex-col md:flex-row items-center gap-1 md:gap-3 py-3 md:px-3 md:py-2.5 md:rounded-xl transition-colors btn-tap ${
                 active
-                  ? 'text-accent-green md:bg-accent-green/10'
-                  : 'text-white/50 hover:text-white/80 md:hover:bg-white/5'
+                  ? 'text-accent-text md:bg-accent/10'
+                  : 'text-ink/60 hover:text-ink/80 md:hover:bg-ink/5'
               }`}
             >
               {item.icon(active)}
-              <span className="text-[10px] md:text-sm font-medium tracking-wide md:tracking-normal">{item.label}</span>
+              <span className="text-[11px] md:text-sm font-medium tracking-wide md:tracking-normal">{item.label}</span>
               {active && (
-                <span className="md:hidden absolute bottom-0 w-8 h-0.5 bg-accent-green rounded-t-full" />
+                <span className="md:hidden absolute bottom-0 w-8 h-0.5 bg-accent rounded-t-full" />
               )}
             </button>
           )

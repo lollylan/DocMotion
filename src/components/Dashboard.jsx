@@ -30,11 +30,11 @@ export default function Dashboard() {
       {/* Header: auf dem Handy die Marke, mit Seitenleiste der Tag */}
       <header className="px-5 pt-12 md:pt-10 pb-4 flex items-center justify-between">
         <div>
-          <h1 className="font-display text-2xl lg:text-3xl text-white leading-tight">
+          <h1 className="font-display text-2xl lg:text-3xl text-ink leading-tight">
             <span className="md:hidden">DocMotion</span>
             <span className="hidden md:inline">Heute</span>
           </h1>
-          <p className="text-white/50 text-xs lg:text-sm mt-0.5">
+          <p className="text-ink/60 text-xs lg:text-sm mt-0.5">
             <span className="md:hidden">Dein täglicher Fitness-Push</span>
             <span className="hidden md:inline">{todayLabel}</span>
           </p>
@@ -47,7 +47,7 @@ export default function Dashboard() {
         {/* Fortschrittsring + Tages-Stats */}
         <section
           aria-label="Tagesfortschritt"
-          className="flex items-center justify-between px-5 py-4 lg:col-start-2 lg:row-start-1 lg:bg-bg-card lg:rounded-2xl lg:p-6"
+          className="flex items-center justify-between px-5 py-4 lg:col-start-2 lg:row-start-1 lg:bg-surface lg:rounded-2xl lg:p-6"
         >
           <ProgressRing
             progress={dailyProgress}
@@ -72,7 +72,7 @@ export default function Dashboard() {
           <div className="mb-4 lg:mb-5">
             <CategoryFilter />
           </div>
-          <h2 className="text-white/50 text-xs uppercase tracking-wider mb-3 font-medium">
+          <h2 className="text-ink/60 text-xs uppercase tracking-wider mb-3 font-medium">
             Aktuelle Challenge
           </h2>
           <ChallengeCard />
@@ -80,7 +80,7 @@ export default function Dashboard() {
 
         {/* Heutiger Verlauf */}
         <section className="px-5 lg:px-0 lg:col-start-2 lg:row-start-2">
-          <h2 className="text-white/50 text-xs uppercase tracking-wider mb-3 font-medium">
+          <h2 className="text-ink/60 text-xs uppercase tracking-wider mb-3 font-medium">
             Heute — {todayMoves} {todayMoves === 1 ? 'Move' : 'Moves'}
           </h2>
           <TodayHistory history={todayHistory} />
@@ -93,14 +93,14 @@ export default function Dashboard() {
 function StatItem({ icon: Icon, label, value, highlight }) {
   return (
     <div className="flex items-center gap-3">
-      <div className="w-8 h-8 rounded-lg bg-bg-card-2 flex items-center justify-center flex-shrink-0 text-white/70">
+      <div className="w-8 h-8 rounded-lg bg-surface-2 flex items-center justify-center flex-shrink-0 text-ink/70">
         <Icon className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
       </div>
       <div>
-        <p className="text-white/50 text-[10px] uppercase tracking-wide leading-none mb-1">
+        <p className="text-ink/60 text-[11px] uppercase tracking-wide leading-none mb-1">
           {label}
         </p>
-        <p className={`font-bold text-base tabular-nums leading-none ${highlight ? 'text-accent-green' : 'text-white'}`}>
+        <p className={`font-bold text-base tabular-nums leading-none ${highlight ? 'text-accent-text' : 'text-ink'}`}>
           {value}
         </p>
       </div>

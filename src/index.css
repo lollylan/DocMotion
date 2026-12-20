@@ -1,10 +1,84 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500;600;700&display=swap');
+@import '@fontsource-variable/outfit';
+@import '@fontsource-variable/bricolage-grotesque';
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* ─── Basisstyles ─────────────────────────────────────────────────────────── */
+/* ─── Farb-Tokens ──────────────────────────────────────────────────────────── */
+/* Hell ist der Standard (Praxis bei Tageslicht); Dunkel folgt dem System oder
+   der Wahl in den Einstellungen (data-theme am <html>). Werte als RGB-Kanäle,
+   damit Tailwind Deckkraft anhängen kann. */
+
+:root {
+  color-scheme: light;
+  --canvas: 244 242 236;
+  --rail: 236 233 225;
+  --surface: 255 255 255;
+  --surface-2: 240 238 232;
+  --track: 226 223 214;
+  --ink: 22 25 35;
+  --accent: 21 128 61;
+  --accent-ink: 255 255 255;
+  --accent-text: 17 105 50;
+  --kraft: 29 78 216;
+  --dehnen: 126 34 206;
+  --cardio: 180 83 9;
+  --danger: 185 28 28;
+  --danger-fill: 200 30 30;
+  --heat-1: 167 220 185;
+  --heat-2: 79 180 119;
+  --heat-3: 21 128 61;
+  --card-shadow: 0 1px 2px rgb(22 25 35 / 0.05), 0 6px 20px -8px rgb(22 25 35 / 0.12);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --canvas: 15 17 23;
+    --rail: 12 14 19;
+    --surface: 22 25 35;
+    --surface-2: 30 36 51;
+    --track: 30 36 51;
+    --ink: 240 242 247;
+    --accent: 74 222 128;
+    --accent-ink: 8 22 13;
+    --accent-text: 74 222 128;
+    --kraft: 96 165 250;
+    --dehnen: 192 132 252;
+    --cardio: 251 146 60;
+    --danger: 248 113 113;
+    --danger-fill: 220 38 38;
+    --heat-1: 22 101 52;
+    --heat-2: 22 163 74;
+    --heat-3: 74 222 128;
+    --card-shadow: none;
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --canvas: 15 17 23;
+  --rail: 12 14 19;
+  --surface: 22 25 35;
+  --surface-2: 30 36 51;
+  --track: 30 36 51;
+  --ink: 240 242 247;
+  --accent: 74 222 128;
+  --accent-ink: 8 22 13;
+  --accent-text: 74 222 128;
+  --kraft: 96 165 250;
+  --dehnen: 192 132 252;
+  --cardio: 251 146 60;
+  --danger: 248 113 113;
+  --danger-fill: 220 38 38;
+  --heat-1: 22 101 52;
+  --heat-2: 22 163 74;
+  --heat-3: 74 222 128;
+  --card-shadow: none;
+}
+
+/* ─── Basis ────────────────────────────────────────────────────────────────── */
 
 * {
   -webkit-tap-highlight-color: transparent;
@@ -14,33 +88,39 @@
 
 html {
   height: 100%;
-  /* Verhindert Bounce-Scrolling auf iOS */
   overscroll-behavior: none;
 }
 
 body {
-  background-color: #0f1117;
-  color: white;
-  font-family: 'Outfit', sans-serif;
+  background-color: rgb(var(--canvas));
+  color: rgb(var(--ink));
+  font-family: 'Outfit Variable', system-ui, sans-serif;
   min-height: 100%;
   overscroll-behavior: none;
+  -webkit-font-smoothing: antialiased;
 }
 
 #root {
   min-height: 100vh;
 }
 
-/* ─── Schriften ────────────────────────────────────────────────────────────── */
-
 .font-display {
-  font-family: 'DM Serif Display', serif;
+  font-family: 'Bricolage Grotesque Variable', 'Outfit Variable', system-ui, sans-serif;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+/* Karten heben sich im hellen Modus durch einen weichen Schatten ab */
+.bg-surface {
+  box-shadow: var(--card-shadow);
 }
 
 /* ─── Scrollbar ────────────────────────────────────────────────────────────── */
 
 ::-webkit-scrollbar {
-  width: 4px;
-  height: 4px;
+  width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-track {
@@ -48,8 +128,8 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #2a2d3a;
-  border-radius: 2px;
+  background: rgb(var(--ink) / 0.18);
+  border-radius: 4px;
 }
 
 .scrollbar-hide::-webkit-scrollbar {
@@ -64,45 +144,30 @@ body {
 /* ─── Button-Feedback ──────────────────────────────────────────────────────── */
 
 .btn-tap {
-  transition: transform 0.1s ease, opacity 0.1s ease;
+  transition: transform 0.1s ease, opacity 0.1s ease, background-color 0.15s ease, color 0.15s ease;
 }
 
 .btn-tap:active {
-  transform: scale(0.95);
+  transform: scale(0.96);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-tap:active {
+    transform: scale(0.98);
+  }
 }
 
 /* ─── Animationen ──────────────────────────────────────────────────────────── */
+/* Ein Tempo, eine Kurve: ruhiges Ausgleiten ohne Überschwingen. */
 
 @keyframes slideUp {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes scaleIn {
-  from {
-    opacity: 0;
-    transform: scale(0.5);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@keyframes wiggle {
-  0%, 100% { transform: rotate(-8deg); }
-  50% { transform: rotate(8deg); }
-}
-
-@keyframes floatUp {
-  0%   { opacity: 1; transform: translateY(0); }
-  100% { opacity: 0; transform: translateY(-60px); }
+  from { opacity: 0; transform: scale(0.8); }
+  to   { opacity: 1; transform: scale(1); }
 }
 
 @keyframes fadeIn {
@@ -110,93 +175,59 @@ body {
   to   { opacity: 1; }
 }
 
-@keyframes bounceSoft {
-  0%   { transform: scale(0.9); }
-  60%  { transform: scale(1.03); }
-  100% { transform: scale(1); }
-}
+.animate-slide-up { animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.animate-scale-in { animation: scaleIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.animate-fade-in  { animation: fadeIn 0.3s ease-out both; }
 
-.animate-slide-up {
-  animation: slideUp 0.3s ease-out both;
-}
-
-.animate-scale-in {
-  animation: scaleIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
-}
-
-.animate-wiggle {
-  animation: wiggle 0.6s ease-in-out infinite;
-}
-
-.animate-float-up {
-  animation: floatUp 1s ease-out forwards;
-}
-
-.animate-fade-in {
-  animation: fadeIn 0.3s ease-out both;
-}
-
-.animate-bounce-soft {
-  animation: bounceSoft 0.4s ease-out both;
-}
-
-/* ─── Glow-Effekte ─────────────────────────────────────────────────────────── */
-
-.glow-green {
-  box-shadow: 0 0 24px rgba(74, 222, 128, 0.25);
-}
-
-/* ─── Range-Input ──────────────────────────────────────────────────────────── */
+/* ─── Formularelemente ─────────────────────────────────────────────────────── */
 
 input[type='range'] {
   -webkit-appearance: none;
   appearance: none;
-  height: 4px;
-  border-radius: 2px;
-  background: #1e2433;
-  outline: none;
+  height: 6px;
+  border-radius: 3px;
+  background: rgb(var(--track));
+  outline-offset: 6px;
 }
 
 input[type='range']::-webkit-slider-thumb {
   -webkit-appearance: none;
-  width: 20px;
-  height: 20px;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
-  background: #4ade80;
+  background: rgb(var(--accent));
+  border: 3px solid rgb(var(--surface));
+  box-shadow: 0 1px 4px rgb(22 25 35 / 0.3);
   cursor: pointer;
-  box-shadow: 0 0 8px rgba(74, 222, 128, 0.5);
-  transition: box-shadow 0.2s;
-}
-
-input[type='range']::-webkit-slider-thumb:hover {
-  box-shadow: 0 0 16px rgba(74, 222, 128, 0.7);
 }
 
 input[type='range']::-moz-range-thumb {
-  width: 20px;
-  height: 20px;
-  border: none;
+  width: 18px;
+  height: 18px;
   border-radius: 50%;
-  background: #4ade80;
+  background: rgb(var(--accent));
+  border: 3px solid rgb(var(--surface));
+  box-shadow: 0 1px 4px rgb(22 25 35 / 0.3);
   cursor: pointer;
 }
-
-/* ─── Select ───────────────────────────────────────────────────────────────── */
 
 select {
   -webkit-appearance: none;
   appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23ffffff40'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23808697' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 12px center;
-  padding-right: 32px !important;
+  background-size: 16px;
+  padding-right: 36px !important;
+}
+
+input,
+textarea,
+select {
+  caret-color: rgb(var(--accent));
 }
 
 /* ─── Safe-Area (iPhone Notch) ─────────────────────────────────────────────── */
-
-.pb-safe {
-  padding-bottom: env(safe-area-inset-bottom, 0px);
-}
 
 @supports (padding: max(0px)) {
   nav {
@@ -207,14 +238,12 @@ select {
 /* ─── Fokus, Auswahl, Tastaturhinweise ─────────────────────────────────────── */
 
 :focus-visible {
-  outline: 2px solid #4ade80;
+  outline: 2px solid rgb(var(--accent));
   outline-offset: 3px;
-  border-radius: inherit;
 }
 
 ::selection {
-  background: rgba(74, 222, 128, 0.3);
-  color: #fff;
+  background: rgb(var(--accent) / 0.28);
 }
 
 .kbd {
@@ -224,22 +253,15 @@ select {
   line-height: 1;
   padding: 4px 7px;
   border-radius: 6px;
-  color: rgba(255, 255, 255, 0.7);
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: rgb(var(--ink) / 0.7);
+  background: rgb(var(--ink) / 0.06);
+  border: 1px solid rgb(var(--ink) / 0.16);
 }
 
 .kbd-on-accent {
-  color: rgba(0, 0, 0, 0.75);
-  background: rgba(0, 0, 0, 0.1);
-  border-color: rgba(0, 0, 0, 0.25);
-}
-
-/* Tasten-Feedback nur bei Touch; mit Maus wirkt das Schrumpfen unruhig */
-@media (hover: hover) and (pointer: fine) {
-  .btn-tap:active {
-    transform: scale(0.98);
-  }
+  color: rgb(var(--accent-ink) / 0.85);
+  background: rgb(var(--accent-ink) / 0.12);
+  border-color: rgb(var(--accent-ink) / 0.3);
 }
 
 @media (prefers-reduced-motion: reduce) {

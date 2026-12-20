@@ -50,14 +50,14 @@ export default function Timer() {
       role="dialog"
       aria-modal="true"
       aria-label={`Timer: ${currentExercise?.name}`}
-      className="fixed inset-0 z-50 bg-[#0f1117] overflow-y-auto"
+      className="fixed inset-0 z-50 bg-canvas overflow-y-auto"
     >
       <div className="mx-auto w-full max-w-[480px] lg:max-w-[1040px] min-h-full flex flex-col px-6 lg:px-10 py-12 lg:py-10">
         {/* Header */}
         <div className="w-full flex items-center justify-between">
           <button
             onClick={handleCancel}
-            className="h-10 min-w-10 px-3 rounded-full bg-white/5 flex items-center justify-center gap-2 text-white/60 hover:text-white hover:bg-white/10 transition-colors btn-tap"
+            className="h-10 min-w-10 px-3 rounded-full bg-ink/5 flex items-center justify-center gap-2 text-ink/60 hover:text-ink hover:bg-ink/10 transition-colors btn-tap"
             aria-label="Abbrechen"
           >
             <X className="w-4 h-4" aria-hidden="true" />
@@ -65,8 +65,8 @@ export default function Timer() {
             <kbd className="hidden lg:inline kbd">Esc</kbd>
           </button>
           <div className="text-center lg:hidden">
-            <p className="text-white/50 text-xs uppercase tracking-wider">Aktuell</p>
-            <p className="text-white font-semibold text-sm">{currentExercise?.name}</p>
+            <p className="text-ink/60 text-xs uppercase tracking-wider">Aktuell</p>
+            <p className="text-ink font-semibold text-sm">{currentExercise?.name}</p>
           </div>
           <div className="w-10" />
         </div>
@@ -81,17 +81,17 @@ export default function Timer() {
               rounded="rounded-3xl"
               className="w-44 h-44 lg:w-64 lg:h-64 animate-fade-in"
             />
-            <h2 className="hidden lg:block font-display text-5xl text-white leading-tight">
+            <h2 className="hidden lg:block font-display text-5xl text-ink leading-tight">
               {currentExercise?.name}
             </h2>
-            <p className="text-white/60 text-sm lg:text-lg text-center lg:text-left px-4 lg:px-0 max-w-[52ch]">
+            <p className="text-ink/60 text-sm lg:text-lg text-center lg:text-left px-4 lg:px-0 max-w-[52ch]">
               {currentExercise?.description}
             </p>
             {instructions.length > 0 && (
               <ol className="hidden lg:block space-y-3 mt-2 max-w-[52ch]">
                 {instructions.map((step, i) => (
-                  <li key={i} className="flex gap-3 text-base text-white/75 leading-relaxed">
-                    <span className="flex-shrink-0 w-6 h-6 mt-0.5 rounded-full bg-white/10 flex items-center justify-center text-xs text-white/60 font-bold">
+                  <li key={i} className="flex gap-3 text-base text-ink/75 leading-relaxed">
+                    <span className="flex-shrink-0 w-6 h-6 mt-0.5 rounded-full bg-ink/10 flex items-center justify-center text-xs text-ink/60 font-bold">
                       {i + 1}
                     </span>
                     <span>{step}</span>
@@ -110,25 +110,19 @@ export default function Timer() {
                 style={{ transform: 'rotate(-90deg)' }}
                 aria-hidden="true"
               >
-                <circle cx="60" cy="60" r="54" fill="none" stroke="#1e2433" strokeWidth="8" />
+                <circle cx="60" cy="60" r="54" fill="none" stroke="rgb(var(--track))" strokeWidth="8" />
                 <circle
                   cx="60"
                   cy="60"
                   r="54"
                   fill="none"
-                  stroke={isLastSeconds ? '#f87171' : 'url(#timerGrad)'}
+                  stroke={isLastSeconds ? 'rgb(var(--danger))' : 'rgb(var(--accent))'}
                   strokeWidth="8"
                   strokeLinecap="round"
                   strokeDasharray={circumference}
                   strokeDashoffset={strokeOffset}
                   style={{ transition: 'stroke-dashoffset 0.9s linear, stroke 0.3s ease' }}
                 />
-                <defs>
-                  <linearGradient id="timerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stopColor="#4ade80" />
-                    <stop offset="100%" stopColor="#a3e635" />
-                  </linearGradient>
-                </defs>
               </svg>
 
               <div className="absolute inset-0 flex flex-col items-center justify-center">
@@ -136,12 +130,12 @@ export default function Timer() {
                   role="timer"
                   aria-live="off"
                   className={`font-display text-5xl lg:text-8xl tabular-nums leading-none transition-colors ${
-                    isLastSeconds ? 'text-accent-red animate-pulse' : 'text-white'
+                    isLastSeconds ? 'text-danger' : 'text-ink'
                   }`}
                 >
                   {timeLeft}
                 </span>
-                <span className="hidden lg:block text-white/50 text-sm mt-2">
+                <span className="hidden lg:block text-ink/60 text-sm mt-2">
                   {isPaused ? 'pausiert' : `von ${duration} Sekunden`}
                 </span>
               </div>
@@ -149,19 +143,19 @@ export default function Timer() {
 
             {/* Fortschrittsbalken – nur Handy, am Desktop trägt der große Ring */}
             <div className="w-full lg:hidden">
-              <div className="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+              <div className="w-full h-1.5 bg-ink/10 rounded-full overflow-hidden">
                 <div
                   className={`h-full rounded-full transition-all duration-1000 ease-linear ${
                     isLastSeconds
-                      ? 'bg-accent-red'
-                      : 'bg-gradient-to-r from-accent-green to-accent-lime'
+                      ? 'bg-danger'
+                      : 'bg-accent'
                   }`}
                   style={{ width: `${progress * 100}%` }}
                 />
               </div>
               <div className="flex justify-between mt-1.5">
-                <span className="text-white/50 text-xs">0s</span>
-                <span className="text-white/50 text-xs">{duration}s</span>
+                <span className="text-ink/60 text-xs">0s</span>
+                <span className="text-ink/60 text-xs">{duration}s</span>
               </div>
             </div>
 
@@ -170,8 +164,8 @@ export default function Timer() {
               onClick={isPaused ? resume : pause}
               className={`w-full py-4 rounded-2xl font-bold text-sm transition-colors btn-tap flex items-center justify-center gap-3 ${
                 isPaused
-                  ? 'bg-gradient-to-r from-accent-green to-accent-lime text-black shadow-lg shadow-green-500/20'
-                  : 'bg-bg-card-2 text-white/80 hover:bg-white/10'
+                  ? 'bg-accent text-accent-ink'
+                  : 'bg-surface-2 text-ink/80 hover:bg-ink/10'
               }`}
             >
               {isPaused ? <Play className="w-4 h-4" fill="currentColor" aria-hidden="true" /> : <Pause className="w-4 h-4" fill="currentColor" aria-hidden="true" />}

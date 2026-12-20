@@ -23,8 +23,8 @@ export default function CategoryFilter() {
             onClick={() => setCategory(cat.id)}
             className={`flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all btn-tap flex-shrink-0 ${
               active
-                ? 'bg-accent-green text-black font-semibold shadow-lg shadow-green-500/20'
-                : 'bg-bg-card-2 text-white/60 hover:text-white hover:bg-white/10'
+                ? 'bg-accent text-accent-ink font-semibold'
+                : 'bg-surface-2 text-ink/60 hover:text-ink hover:bg-ink/10'
             }`}
           >
             <cat.Icon className="w-4 h-4" strokeWidth={2} aria-hidden="true" />

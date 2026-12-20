@@ -17,6 +17,7 @@ const useStore = create(
       // ─── Persistierte Daten ───────────────────────────────────────────────────
       settings: {
         dailyGoal: 30,
+        theme: 'system', // 'system' | 'light' | 'dark'
         reminderInterval: null,
         disabledExercises: [],
         customExercises: [],
