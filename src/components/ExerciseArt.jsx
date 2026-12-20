@@ -13,11 +13,12 @@ const slug = (id = '') =>
  */
 export default function ExerciseArt({ id, name, className = '', rounded = 'rounded-2xl' }) {
   const src = images[`../assets/exercises/${slug(id)}.webp`]
-  const base = `flex-shrink-0 select-none bg-[#161923] ring-1 ring-inset ring-white/5 ${rounded} ${className}`
+  // Die Bilder sind freigestellt; die Kachel nimmt die Flächenfarbe des jeweiligen Modus an.
+  const base = `flex-shrink-0 select-none bg-surface-2 ${rounded} ${className}`
 
   if (!src) {
     return (
-      <div className={`${base} flex items-center justify-center text-accent-green`} role="img" aria-label={name}>
+      <div className={`${base} flex items-center justify-center text-accent-text`} role="img" aria-label={name}>
         <Sparkles className="w-1/2 h-1/2" strokeWidth={1.5} aria-hidden="true" />
       </div>
     )
