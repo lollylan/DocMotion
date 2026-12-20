@@ -30,6 +30,7 @@ export function useStats() {
   Object.values(days).forEach((day) => {
     day.history?.forEach((entry) => {
       exerciseCounts[entry.exerciseId] = (exerciseCounts[entry.exerciseId] || {
+        id: entry.exerciseId,
         name: entry.name,
         icon: entry.icon,
         count: 0,

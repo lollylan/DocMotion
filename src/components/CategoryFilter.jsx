@@ -1,10 +1,11 @@
+import { LayoutGrid, Dumbbell, StretchHorizontal, HeartPulse } from 'lucide-react'
 import useStore from '../store/useStore'
 
 const CATEGORIES = [
-  { id: 'alle', label: 'Alle', emoji: '⚡' },
-  { id: 'kraft', label: 'Kraft', emoji: '💪' },
-  { id: 'dehnen', label: 'Dehnen', emoji: '🧘' },
-  { id: 'cardio', label: 'Cardio', emoji: '🏃' },
+  { id: 'alle', label: 'Alle', Icon: LayoutGrid },
+  { id: 'kraft', label: 'Kraft', Icon: Dumbbell },
+  { id: 'dehnen', label: 'Dehnen', Icon: StretchHorizontal },
+  { id: 'cardio', label: 'Cardio', Icon: HeartPulse },
 ]
 
 export default function CategoryFilter() {
@@ -20,13 +21,13 @@ export default function CategoryFilter() {
             role="tab"
             aria-selected={active}
             onClick={() => setCategory(cat.id)}
-            className={`flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all btn-tap flex-shrink-0 ${
+            className={`flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all btn-tap flex-shrink-0 ${
               active
                 ? 'bg-accent-green text-black font-semibold shadow-lg shadow-green-500/20'
                 : 'bg-bg-card-2 text-white/60 hover:text-white hover:bg-white/10'
             }`}
           >
-            <span>{cat.emoji}</span>
+            <cat.Icon className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
             <span>{cat.label}</span>
           </button>
         )

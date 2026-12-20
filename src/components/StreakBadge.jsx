@@ -1,3 +1,4 @@
+import { Flame } from 'lucide-react'
 /**
  * Streak-Anzeige mit Feuer-Emoji und Animations-Effekt
  * @param {{ streak: number }} props
@@ -14,13 +15,11 @@ export default function StreakBadge({ streak }) {
           : 'bg-white/5 border border-white/10'
       }`}
     >
-      <span
-        className={`text-xl select-none ${isHot && isActive ? 'animate-wiggle' : ''}`}
-        role="img"
-        aria-label="Streak"
-      >
-        🔥
-      </span>
+      <Flame
+        className={`w-5 h-5 ${isActive ? 'text-orange-400' : 'text-white/40'} ${isHot && isActive ? 'animate-wiggle' : ''}`}
+        fill={isActive ? 'currentColor' : 'none'}
+        aria-hidden="true"
+      />
       <div className="flex flex-col leading-none">
         <span
           className={`font-bold text-sm tabular-nums ${
@@ -29,7 +28,7 @@ export default function StreakBadge({ streak }) {
         >
           {streak}
         </span>
-        <span className="text-[10px] text-white/40">
+        <span className="text-[10px] text-white/50">
           {streak === 1 ? 'Tag' : 'Tage'}
         </span>
       </div>

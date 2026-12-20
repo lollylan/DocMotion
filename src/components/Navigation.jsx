@@ -38,31 +38,41 @@ export default function Navigation() {
   if (phase === 'timer' || phase === 'completion') return null
 
   return (
-    <nav className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] bg-[#0f1117]/95 backdrop-blur-md border-t border-white/5 z-40">
-      <div className="flex">
+    <nav
+      aria-label="Hauptnavigation"
+      className="fixed z-40 bottom-0 inset-x-0 bg-[#0f1117]/95 backdrop-blur-md border-t border-white/5
+        md:inset-y-0 md:right-auto md:w-56 lg:w-60 md:flex md:flex-col md:px-3 md:pt-8
+        md:bg-[#0c0e13] md:backdrop-blur-none md:border-t-0 md:border-r"
+    >
+      {/* Marke – nur in der Seitenleiste */}
+      <div className="hidden md:block px-3 pb-8">
+        <p className="font-display text-2xl text-white leading-tight">DocMotion</p>
+        <p className="text-white/50 text-xs mt-1">Mikro-Fitness für den Praxisalltag</p>
+      </div>
+
+      <div className="flex md:flex-col md:gap-1">
         {NAV_ITEMS.map((item) => {
           const active = view === item.id
           return (
             <button
               key={item.id}
               onClick={() => setView(item.id)}
-              aria-label={item.label}
               aria-current={active ? 'page' : undefined}
-              className={`flex-1 flex flex-col items-center gap-1 py-3 transition-colors btn-tap ${
-                active ? 'text-accent-green' : 'text-white/40 hover:text-white/70'
+              className={`relative flex-1 md:flex-none flex flex-col md:flex-row items-center gap-1 md:gap-3 py-3 md:px-3 md:py-2.5 md:rounded-xl transition-colors btn-tap ${
+                active
+                  ? 'text-accent-green md:bg-accent-green/10'
+                  : 'text-white/50 hover:text-white/80 md:hover:bg-white/5'
               }`}
             >
               {item.icon(active)}
-              <span className="text-[10px] font-medium tracking-wide">{item.label}</span>
+              <span className="text-[10px] md:text-sm font-medium tracking-wide md:tracking-normal">{item.label}</span>
               {active && (
-                <span className="absolute bottom-0 w-8 h-0.5 bg-accent-green rounded-t-full" />
+                <span className="md:hidden absolute bottom-0 w-8 h-0.5 bg-accent-green rounded-t-full" />
               )}
             </button>
           )
         })}
       </div>
-      {/* Safe-area-Abstand für iPhone */}
-      <div className="h-safe-area-inset-bottom" />
     </nav>
   )
 }

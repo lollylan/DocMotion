@@ -47,7 +47,7 @@ export const exercises = [
     difficulty: 2,
     instructions: [
       'Setze dich auf die Stuhlkante, Hände neben den Hüften.',
-      'Rutshe ein Stück nach vorne und halte den Rücken gerade.',
+      'Rutsche ein Stück nach vorne und halte den Rücken gerade.',
       'Beuge die Ellenbogen und senke den Körper ab.',
       'Drücke dich wieder nach oben, Ellenbogen fast gestreckt.',
       'Halte die Schultern unten – nicht zu den Ohren ziehen.',

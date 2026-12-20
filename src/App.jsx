@@ -17,21 +17,19 @@ export default function App() {
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
-    <div className="bg-[#0f1117] min-h-screen">
-      {/* Zentrierter Container, mobile-first */}
-      <div className="max-w-[480px] mx-auto min-h-screen relative overflow-x-hidden">
-        {/* Haupt-Views */}
+    // Handy: eine Spalte mit Navigation unten. Ab md: Seitenleiste links, Inhalt daneben.
+    <div className="bg-[#0f1117] min-h-screen md:pl-56 lg:pl-60">
+      <Navigation />
+
+      <main className="mx-auto w-full max-w-[480px] md:max-w-[640px] lg:max-w-[1160px] md:px-4 lg:px-8 overflow-x-hidden">
         {view === 'dashboard' && <Dashboard />}
         {view === 'stats' && <StatsView />}
         {view === 'settings' && <SettingsView />}
+      </main>
 
-        {/* Overlays (Timer & Completion überlagern alles) */}
-        {phase === 'timer' && <Timer />}
-        {phase === 'completion' && <CompletionOverlay />}
-
-        {/* Navigation (wird in Timer/Completion ausgeblendet) */}
-        <Navigation />
-      </div>
+      {/* Overlays (Timer & Completion überlagern alles) */}
+      {phase === 'timer' && <Timer />}
+      {phase === 'completion' && <CompletionOverlay />}
     </div>
   )
 }

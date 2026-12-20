@@ -1,9 +1,12 @@
+import ExerciseArt from './ExerciseArt'
+import { Dumbbell, StretchHorizontal, HeartPulse, Target, ListChecks, Plus, Database, TriangleAlert, Download, Upload, X } from 'lucide-react'
 import { useState, useRef } from 'react'
 import useStore from '../store/useStore'
 import { exercises, getAllExercises } from '../data/exercises'
 import { importDataFromFile } from '../utils/storage'
 
-const CATEGORY_LABELS = { kraft: '💪 Kraft', dehnen: '🧘 Dehnen', cardio: '🏃 Cardio' }
+const CATEGORY_LABELS = { kraft: 'Kraft', dehnen: 'Dehnen', cardio: 'Cardio' }
+const CATEGORY_ICONS = { kraft: Dumbbell, dehnen: StretchHorizontal, cardio: HeartPulse }
 const CATEGORY_LIST = ['kraft', 'dehnen', 'cardio']
 
 export default function SettingsView() {
@@ -25,7 +28,6 @@ export default function SettingsView() {
     addCustomExercise({
       ...newExercise,
       id,
-      icon: '⭐',
       instructions: [],
       duration: Number(newExercise.duration),
       points: Number(newExercise.points),
@@ -54,15 +56,17 @@ export default function SettingsView() {
   }
 
   return (
-    <div className="flex flex-col pb-24 min-h-screen px-5">
+    <div className="flex flex-col pb-24 md:pb-12 min-h-screen px-5">
       {/* Header */}
-      <div className="pt-12 pb-6">
-        <h1 className="font-display text-2xl text-white">Einstellungen</h1>
-        <p className="text-white/40 text-xs mt-0.5">Passe die App an deine Bedürfnisse an</p>
+      <div className="pt-12 md:pt-10 pb-6">
+        <h1 className="font-display text-2xl lg:text-3xl text-white">Einstellungen</h1>
+        <p className="text-white/50 text-xs lg:text-sm mt-0.5">Passe die App an deine Bedürfnisse an</p>
       </div>
 
+      <div className="flex flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(320px,380px)] lg:grid-rows-[auto_1fr] lg:gap-x-6 lg:items-start">
+      <div className="contents lg:block lg:col-start-2 lg:row-start-1">
       {/* Tagesziel */}
-      <Section title="🎯 Tagesziel">
+      <Section icon={Target} title="Tagesziel" className="order-1">
         <div className="flex items-center justify-between mb-2">
           <span className="text-white/70 text-sm">Punkte pro Tag</span>
           <span className="text-accent-green font-bold tabular-nums">{settings.dailyGoal}</span>
@@ -83,20 +87,23 @@ export default function SettingsView() {
         </div>
       </Section>
 
+      </div>
+
+      <div className="contents lg:block lg:col-start-1 lg:row-start-1 lg:row-span-2">
       {/* Übungen aktivieren/deaktivieren */}
-      <Section title="⚡ Übungen">
+      <Section icon={ListChecks} title="Übungen" className="order-2">
         <p className="text-white/40 text-xs mb-3">Deaktivierte Übungen erscheinen nicht mehr als Challenge.</p>
         {CATEGORY_LIST.map((cat) => (
           <div key={cat} className="mb-4">
-            <p className="text-white/60 text-xs font-semibold mb-2">{CATEGORY_LABELS[cat]}</p>
-            <div className="flex flex-col gap-2">
+            <CategoryHeading cat={cat} />
+            <div className="flex flex-col lg:grid lg:grid-cols-2 gap-2">
               {allExercises.filter((e) => e.category === cat).map((ex) => {
                 const disabled = settings.disabledExercises.includes(ex.id)
                 const isCustom = !!ex.id.startsWith('custom-')
                 return (
                   <div key={ex.id} className="flex items-center justify-between bg-bg-card-2 rounded-xl px-3 py-2.5">
                     <div className="flex items-center gap-2.5 flex-1 min-w-0">
-                      <span className="text-xl">{ex.icon}</span>
+                      <ExerciseArt id={ex.id} rounded="rounded-lg" className="w-9 h-9" />
                       <span className={`text-sm truncate ${disabled ? 'text-white/30 line-through' : 'text-white/80'}`}>
                         {ex.name}
                       </span>
@@ -109,7 +116,7 @@ export default function SettingsView() {
                           className="text-accent-red/60 hover:text-accent-red text-xs px-1.5 py-0.5 rounded"
                           aria-label={`${ex.name} löschen`}
                         >
-                          ✕
+                          <X className="w-4 h-4" aria-hidden="true" />
                         </button>
                       )}
                       <Toggle
@@ -127,7 +134,7 @@ export default function SettingsView() {
       </Section>
 
       {/* Eigene Übung hinzufügen */}
-      <Section title="➕ Eigene Übung">
+      <Section icon={Plus} title="Eigene Übung" className="order-3">
         {!showAddForm ? (
           <button
             onClick={() => setShowAddForm(true)}
@@ -218,20 +225,23 @@ export default function SettingsView() {
         )}
       </Section>
 
+      </div>
+
+      <div className="contents lg:block lg:col-start-2 lg:row-start-2">
       {/* Daten */}
-      <Section title="💾 Daten">
+      <Section icon={Database} title="Daten" className="order-4">
         <div className="flex flex-col gap-2">
           <button
             onClick={exportData}
             className="w-full py-3 rounded-xl bg-accent-blue/10 text-accent-blue font-medium text-sm btn-tap hover:bg-accent-blue/20 transition-colors"
           >
-            📥 Daten exportieren (JSON)
+            <span className="inline-flex items-center gap-2"><Download className="w-4 h-4" aria-hidden="true" />Daten exportieren (JSON)</span>
           </button>
           <button
             onClick={() => fileInputRef.current?.click()}
             className="w-full py-3 rounded-xl bg-white/5 text-white/70 font-medium text-sm btn-tap hover:bg-white/10 transition-colors"
           >
-            📤 Daten importieren (JSON)
+            <span className="inline-flex items-center gap-2"><Upload className="w-4 h-4" aria-hidden="true" />Daten importieren (JSON)</span>
           </button>
           <input ref={fileInputRef} type="file" accept=".json" onChange={handleImport} className="hidden" />
           {importError && <p className="text-accent-red text-xs text-center">{importError}</p>}
@@ -239,7 +249,7 @@ export default function SettingsView() {
       </Section>
 
       {/* Gefährliche Zone */}
-      <Section title="⚠️ Zurücksetzen">
+      <Section icon={TriangleAlert} title="Zurücksetzen" className="order-5">
         <p className="text-white/40 text-xs mb-3">
           Alle Fortschritte, Statistiken und den Streak unwiderruflich löschen.
         </p>
@@ -265,19 +275,35 @@ export default function SettingsView() {
         )}
       </Section>
 
+      </div>
+      </div>
+
       {/* App-Info */}
-      <div className="text-center py-6 text-white/20 text-xs">
+      <div className="text-center py-6 text-white/40 text-xs">
         <p>DocMotion v1.0</p>
-        <p className="mt-1">Bewegt durch den Alltag 💚</p>
+        <p className="mt-1">Bewegt durch den Alltag</p>
       </div>
     </div>
   )
 }
 
-function Section({ title, children }) {
+function CategoryHeading({ cat }) {
+  const Icon = CATEGORY_ICONS[cat]
   return (
-    <div className="bg-bg-card rounded-2xl p-4 mb-4">
-      <p className="text-white font-semibold text-sm mb-3">{title}</p>
+    <p className="flex items-center gap-2 text-white/70 text-xs font-semibold mb-2">
+      <Icon className="w-3.5 h-3.5" aria-hidden="true" />
+      {CATEGORY_LABELS[cat]}
+    </p>
+  )
+}
+
+function Section({ icon: Icon, title, children, className = '' }) {
+  return (
+    <div className={`bg-bg-card rounded-2xl p-4 lg:p-5 mb-4 ${className}`}>
+      <h2 className="flex items-center gap-2 text-white font-semibold text-sm mb-3">
+        {Icon && <Icon className="w-4 h-4 text-white/60" aria-hidden="true" />}
+        {title}
+      </h2>
       {children}
     </div>
   )
@@ -295,7 +321,7 @@ function Toggle({ checked, onChange, label }) {
       }`}
     >
       <span
-        className={`absolute top-1 w-4 h-4 bg-white rounded-full shadow transition-transform ${
+        className={`absolute left-0 top-1 w-4 h-4 bg-white rounded-full shadow transition-transform ${
           checked ? 'translate-x-5' : 'translate-x-1'
         }`}
       />

@@ -203,3 +203,51 @@ select {
     padding-bottom: max(8px, env(safe-area-inset-bottom));
   }
 }
+
+/* ─── Fokus, Auswahl, Tastaturhinweise ─────────────────────────────────────── */
+
+:focus-visible {
+  outline: 2px solid #4ade80;
+  outline-offset: 3px;
+  border-radius: inherit;
+}
+
+::selection {
+  background: rgba(74, 222, 128, 0.3);
+  color: #fff;
+}
+
+.kbd {
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  padding: 4px 7px;
+  border-radius: 6px;
+  color: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.kbd-on-accent {
+  color: rgba(0, 0, 0, 0.75);
+  background: rgba(0, 0, 0, 0.1);
+  border-color: rgba(0, 0, 0, 0.25);
+}
+
+/* Tasten-Feedback nur bei Touch; mit Maus wirkt das Schrumpfen unruhig */
+@media (hover: hover) and (pointer: fine) {
+  .btn-tap:active {
+    transform: scale(0.98);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

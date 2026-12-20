@@ -1,3 +1,4 @@
+import { Trophy } from 'lucide-react'
 /**
  * SVG-Fortschrittsring für das Tagesziel
  * @param {{ progress: number, points: number, goal: number, goalReached: boolean }} props
@@ -52,7 +53,7 @@ export default function ProgressRing({ progress, points, goal, goalReached }) {
       <div className="absolute inset-0 flex flex-col items-center justify-center">
         {goalReached ? (
           <>
-            <span className="text-4xl mb-1">🏆</span>
+            <Trophy className="w-10 h-10 mb-2 text-accent-green" strokeWidth={1.75} aria-hidden="true" />
             <span className="text-accent-green font-bold text-sm tracking-wide">Ziel erreicht!</span>
           </>
         ) : (
